@@ -38,3 +38,58 @@ Assignment: midterm 2 project
 .nav__list a:hover {
   color: var(--yellow);
 }
+
+/* ===== HERO ===== */
+.hero {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero__title {
+  color: var(--navy);
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.hero__text {
+  margin-bottom: 28px;
+}
+
+.search {
+  display: flex;
+  max-width: 600px;
+  margin: 0 auto;      /* по центру */
+  gap: 10px;
+}
+
+.search__input {
+  flex: 1;             /* поле занимает всё свободное место */
+  padding: 14px 16px;
+  border: 2px solid #ddd;
+  border-radius: var(--radius);
+  font-size: 16px;
+}
+
+.search__error {
+  color: var(--error);
+  margin-top: 8px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+.btn--primary:hover {
+  opacity: 0.85;
+}
