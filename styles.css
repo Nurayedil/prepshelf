@@ -117,3 +117,57 @@ Assignment: midterm 2 project
   background: var(--navy);
   color: var(--white);
 }
+/* ===== RESULTS ===== */
+.results {
+  padding: 20px 0 60px;
+}
+
+.results__status {
+  margin-bottom: 20px;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* 4 карточки в ряд */
+  gap: 24px;
+}
+
+.book-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card__cover {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.book-card__title {
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.book-card__info {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.book-card .btn {
+  margin-top: auto;    /* кнопка всегда внизу карточки */
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 24px 0;
+}
