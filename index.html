@@ -75,7 +75,66 @@ Assignment: midterm 2 project
         <h2 class="section-title">Join our Book Club</h2>
 
         <form class="form" id="club-form" novalidate>
-          <!-- TODO: form fields (next stage) -->
+          <!-- Full name -->
+          <div class="form__group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" class="form__input" placeholder="Aigerim Bekova">
+            <p class="form__error" id="name-error"></p>
+          </div>
+
+          <!-- Email -->
+          <div class="form__group">
+            <label for="email">Email</label>
+            <input type="email" id="email" class="form__input" placeholder="name@mail.com">
+            <p class="form__error" id="email-error"></p>
+          </div>
+
+          <!-- Age -->
+          <div class="form__group">
+            <label for="age">Age</label>
+            <input type="number" id="age" class="form__input" placeholder="17">
+            <p class="form__error" id="age-error"></p>
+          </div>
+
+          <!-- Exam -->
+          <div class="form__group">
+            <label for="exam">Exam</label>
+            <select id="exam" class="form__input">
+              <option value="">— Choose an exam —</option>
+              <option value="ielts">IELTS</option>
+              <option value="sat">SAT</option>
+              <option value="unt">UNT</option>
+              <option value="other">Other</option>
+            </select>
+            <p class="form__error" id="exam-error"></p>
+          </div>
+
+          <!-- Level -->
+          <fieldset class="form__group">
+            <legend>Your level</legend>
+            <div class="form__radios">
+              <input type="radio" id="level-beginner" name="level" value="beginner">
+              <label for="level-beginner">Beginner</label>
+
+              <input type="radio" id="level-intermediate" name="level" value="intermediate">
+              <label for="level-intermediate">Intermediate</label>
+
+              <input type="radio" id="level-advanced" name="level" value="advanced">
+              <label for="level-advanced">Advanced</label>
+            </div>
+            <p class="form__error" id="level-error"></p>
+          </fieldset>
+
+          <!-- Agreement -->
+          <div class="form__group">
+            <div class="form__check">
+              <input type="checkbox" id="agree">
+              <label for="agree">I agree to receive emails</label>
+            </div>
+            <p class="form__error" id="agree-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Join</button>
         </form>
 
         <p class="form__success" id="form-success"></p>
