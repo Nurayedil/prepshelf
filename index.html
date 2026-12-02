@@ -29,7 +29,20 @@ Assignment: midterm 2 project
   </header>
 
   <main>
-    <!-- ↓ сюда коммит 2, 3, 4 -->
+    <!-- ===== HERO + SEARCH ===== -->
+    <section class="hero" id="search">
+      <div class="container">
+        <h1 class="hero__title">Find the right books for your exam</h1>
+        <p class="hero__text">Search thousands of books for IELTS, SAT, UNT, math and programming</p>
+
+        <form class="search" id="search-form" novalidate>
+          <label for="search-input" class="visually-hidden">Search books</label>
+          <input type="text" id="search-input" class="search__input" placeholder="e.g. IELTS, Python, Calculus">
+          <button type="submit" class="btn btn--primary">Search</button>
+        </form>
+        <p class="search__error" id="search-error"></p>
+      </div>
+    </section>
   </main>
 
   <!-- ↓ сюда футер (коммит 5) -->
