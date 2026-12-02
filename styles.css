@@ -229,3 +229,14 @@ body {
   .search { flex-direction: column; }
   .books { grid-template-columns: 1fr; }
 }
+/* ===== STATUS STATES ===== */
+.results__status--loading { color: var(--navy); font-weight: bold; }
+.results__status--success { color: var(--success); }
+.results__status--empty   { color: #8A6D00; }
+.results__status--error   { color: var(--error); font-weight: bold; }
+
+/* "Details" link looks like a button */
+.book-card .btn {
+  text-align: center;
+  text-decoration: none;
+}
