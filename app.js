@@ -199,3 +199,16 @@ function validateForm() {
 
   return isValid;
 }
+// form submit: stop reload, validate, show success
+clubForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formSuccess.textContent = "";
+
+  if (!validateForm()) {
+    return;   // invalid data is not processed
+  }
+
+  const name = document.getElementById("name").value.trim();
+  formSuccess.textContent = `🎉 Thank you, ${name}! We will send the invitation to your email.`;
+  clubForm.reset();
+});
