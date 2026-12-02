@@ -25,3 +25,30 @@ function showStatus(message, type) {
     resultsStatus.classList.add("results__status--" + type);
   }
 }
+
+// sends a request to Open Library and handles all states
+async function searchBooks(query) {
+  booksContainer.innerHTML = "";                       // clear old cards
+  showStatus("⏳ Searching books...", "loading");      // 1. LOADING
+
+  try {
+    const url = `${API_URL}?q=${encodeURIComponent(query)}&limit=12&fields=key,title,author_name,first_publish_year,cover_i`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Server error: " + response.status);
+    }
+
+    const data = await response.json();                // parse JSON
+
+    if (data.docs.length === 0) {                      // 2. EMPTY
+      showStatus(`😕 No books found for "${query}". Try another word.`, "empty");
+      return;
+    }
+
+    showStatus(`✅ Found ${data.docs.length} books for "${query}"`, "success"); // 3. SUCCESS
+    renderBooks(data.docs);
+  } catch (error) {                                    // 4. ERROR
+    showStatus("❌ Could not load books. Check your internet connection and try again.", "error");
+  }
+}
