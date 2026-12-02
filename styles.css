@@ -209,7 +209,79 @@ body {
 .book-card .btn {
   margin-top: auto;    /* кнопка всегда внизу карточки */
 }
+/* ===== FORM ===== */
+.form {
+  max-width: 600px;
+  background: var(--white);
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
 
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+}
+
+.form__group label,
+.form__group legend {
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.form__input {
+  padding: 12px 14px;
+  border: 2px solid #DDDDDD;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.form__input:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+/* red border when field is wrong */
+.input--invalid {
+  border-color: var(--error);
+}
+
+.form__radios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.form__radios label,
+.form__check label {
+  font-weight: normal;
+}
+
+.form__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form__error {
+  color: var(--error);
+  font-size: 14px;
+}
+
+.form__success {
+  color: var(--success);
+  font-weight: bold;
+  margin-top: 16px;
+}
+.book-club {
+  padding: 20px 0 60px;
+}
 /* ===== FOOTER ===== */
 .footer {
   background: var(--navy);
