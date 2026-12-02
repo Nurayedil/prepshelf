@@ -52,3 +52,42 @@ async function searchBooks(query) {
     showStatus("❌ Could not load books. Check your internet connection and try again.", "error");
   }
 }
+// adds all book cards to the page
+function renderBooks(books) {
+  books.forEach((book) => {
+    booksContainer.appendChild(createBookCard(book));
+  });
+}
+
+// creates one book card element
+function createBookCard(book) {
+  const card = document.createElement("article");
+  card.className = "book-card";
+
+  const img = document.createElement("img");
+  img.className = "book-card__cover";
+  img.src = book.cover_i
+    ? `${COVER_URL}${book.cover_i}-M.jpg`
+    : "assets/images/no-cover.png";
+  img.alt = `Cover of the book "${book.title}"`;
+
+  const title = document.createElement("h3");
+  title.className = "book-card__title";
+  title.textContent = book.title;
+
+  const info = document.createElement("p");
+  info.className = "book-card__info";
+  const author = book.author_name ? book.author_name[0] : "Unknown author";
+  const year = book.first_publish_year || "—";
+  info.textContent = `${author} · ${year}`;
+
+  const link = document.createElement("a");
+  link.className = "btn btn--primary";
+  link.href = `https://openlibrary.org${book.key}`;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Details";
+
+  card.append(img, title, info, link);
+  return card;
+}
