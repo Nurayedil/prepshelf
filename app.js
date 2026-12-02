@@ -91,3 +91,16 @@ function createBookCard(book) {
   card.append(img, title, info, link);
   return card;
 }
+// search form: check input, then search
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();                 // stop page reload
+  const query = searchInput.value.trim();
+
+  if (query.length < 2) {
+    searchError.textContent = "Please enter at least 2 characters.";
+    return;
+  }
+
+  searchError.textContent = "";
+  searchBooks(query);
+});
