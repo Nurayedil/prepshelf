@@ -4,3 +4,37 @@ Student IDs: 240116009, 240116012, 240116043
 Course: PED 379 - Web Programming
 Assignment: midterm 2 project
 */
+
+/* ===== HEADER ===== */
+.header {
+  background: var(--navy);
+  padding: 16px 0;
+}
+
+.header__inner {
+  display: flex;                    /* логотип и меню в одну строку */
+  justify-content: space-between;   /* логотип слева, меню справа */
+  align-items: center;
+}
+
+.logo {
+  color: var(--white);
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav__list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav__list a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav__list a:hover {
+  color: var(--yellow);
+}
