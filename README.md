@@ -34,6 +34,7 @@ Responsive layout for desktop, tablet and mobile (CSS Grid, Flexbox, media queri
 API - Open Library search
 Documentation: https://openlibrary.org/dev/docs/api/search
 Canva: https://canva.link/qyjje4jtv48gcvm
+Live demo: https://nurayedil.github.io/prepshelf/
 
 SETUP:
 Clone the repository
