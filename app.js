@@ -112,3 +112,90 @@ chips.forEach((chip) => {
     searchBooks(chip.dataset.query);
   });
 });
+// ===== FORM VALIDATION =====
+const clubForm = document.getElementById("club-form");
+const formSuccess = document.getElementById("form-success");
+
+// shows (or clears) an error message under a field
+function showError(fieldId, message) {
+  document.getElementById(fieldId + "-error").textContent = message;
+  const field = document.getElementById(fieldId);
+  if (field) {
+    field.classList.toggle("input--invalid", message !== "");
+  }
+}
+
+// checks all fields, returns true if everything is correct
+function validateForm() {
+  let isValid = true;
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const ageValue = document.getElementById("age").value;
+  const exam = document.getElementById("exam").value;
+  const level = clubForm.querySelector('input[name="level"]:checked');
+  const agree = document.getElementById("agree").checked;
+
+  const namePattern = /^[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі\s-]{2,}$/;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // name
+  if (name === "") {
+    showError("name", "Please enter your name.");
+    isValid = false;
+  } else if (!namePattern.test(name)) {
+    showError("name", "Name must have at least 2 letters and no numbers.");
+    isValid = false;
+  } else {
+    showError("name", "");
+  }
+
+  // email
+  if (email === "") {
+    showError("email", "Please enter your email.");
+    isValid = false;
+  } else if (!emailPattern.test(email)) {
+    showError("email", "Please enter a valid email (name@mail.com).");
+    isValid = false;
+  } else {
+    showError("email", "");
+  }
+
+  // age
+  const age = Number(ageValue);
+  if (ageValue === "") {
+    showError("age", "Please enter your age.");
+    isValid = false;
+  } else if (age < 14 || age > 25) {
+    showError("age", "Age must be between 14 and 25.");
+    isValid = false;
+  } else {
+    showError("age", "");
+  }
+
+  // exam
+  if (exam === "") {
+    showError("exam", "Please choose an exam.");
+    isValid = false;
+  } else {
+    showError("exam", "");
+  }
+
+  // level
+  if (!level) {
+    showError("level", "Please choose your level.");
+    isValid = false;
+  } else {
+    showError("level", "");
+  }
+
+  // agreement
+  if (!agree) {
+    showError("agree", "You must agree to continue.");
+    isValid = false;
+  } else {
+    showError("agree", "");
+  }
+
+  return isValid;
+}
