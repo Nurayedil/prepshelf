@@ -171,3 +171,15 @@ Assignment: midterm 2 project
   text-align: center;
   padding: 24px 0;
 }
+/* ===== TABLET ===== */
+@media (max-width: 900px) {
+  .books { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  .header__inner { flex-direction: column; gap: 12px; }
+  .hero__title { font-size: 28px; }
+  .search { flex-direction: column; }
+  .books { grid-template-columns: 1fr; }
+}
