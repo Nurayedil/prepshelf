@@ -104,3 +104,11 @@ searchForm.addEventListener("submit", (event) => {
   searchError.textContent = "";
   searchBooks(query);
 });
+// category buttons: click → search by data-query
+chips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    searchInput.value = chip.textContent;
+    searchError.textContent = "";
+    searchBooks(chip.dataset.query);
+  });
+});
