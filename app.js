@@ -42,14 +42,14 @@ async function searchBooks(query) {
     const data = await response.json();                // parse JSON
 
     if (data.docs.length === 0) {                      // 2. EMPTY
-      showStatus(`😕 No books found for "${query}". Try another word.`, "empty");
+      showStatus(` No books found for "${query}". Try another word.`, "empty");
       return;
     }
 
-    showStatus(`✅ Found ${data.docs.length} books for "${query}"`, "success"); // 3. SUCCESS
+    showStatus(`Found ${data.docs.length} books for "${query}"`, "success"); // 3. SUCCESS
     renderBooks(data.docs);
   } catch (error) {                                    // 4. ERROR
-    showStatus("❌ Could not load books. Check your internet connection and try again.", "error");
+    showStatus("Could not load books. Check your internet connection and try again.", "error");
   }
 }
 // adds all book cards to the page
@@ -189,7 +189,7 @@ function validateForm() {
     showError("level", "");
   }
 
-  // agreement
+  // agreement 
   if (!agree) {
     showError("agree", "You must agree to continue.");
     isValid = false;
@@ -209,6 +209,6 @@ clubForm.addEventListener("submit", (event) => {
   }
 
   const name = document.getElementById("name").value.trim();
-  formSuccess.textContent = `🎉 Thank you, ${name}! We will send the invitation to your email.`;
+  formSuccess.textContent = `Thank you, ${name}! We will send the invitation to your email.`;
   clubForm.reset();
 });
