@@ -93,3 +93,27 @@ Assignment: midterm 2 project
 .btn--primary:hover {
   opacity: 0.85;
 }
+/* ===== CATEGORIES ===== */
+.categories {
+  padding: 20px 0 40px;
+}
+
+.categories__list {
+  display: flex;
+  flex-wrap: wrap;     /* если не влезают — переносятся на новую строку */
+  gap: 12px;
+}
+
+.chip {
+  padding: 10px 20px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;   /* круглые края */
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--navy);
+  color: var(--white);
+}
