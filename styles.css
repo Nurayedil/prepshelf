@@ -4,6 +4,52 @@ Student IDs: 240116009, 240116012, 240116043
 Course: PED 379 - Web Programming
 Assignment: midterm 2 project
 */
+/* ===== COLORS FROM CANVA DESIGN ===== */
+:root {
+  --navy: #1E2A5A;
+  --yellow: #F5B841;
+  --cream: #FAF7F0;
+  --white: #FFFFFF;
+  --text: #2B2B2B;
+  --error: #D93025;
+  --success: #1E8E3E;
+  --radius: 12px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== BASE ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+/* hides text visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
 
 /* ===== HEADER ===== */
 .header {
